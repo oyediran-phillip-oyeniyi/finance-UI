@@ -3,10 +3,10 @@ import { TExpenseData } from "@/utils/types";
 import { FC } from "react";
 import { Text, View } from "react-native";
 
-const ExpenseItem: FC<TExpenseData> = ({ name, amount, percent, color }) => {
+const ExpenseItem: FC<TExpenseData> = ({ name, value, text, color }) => {
   return (
     <View
-      className="w-[90px] p-3 gap-3 max-h-[60px] rounded-lg"
+      className="w-[90px] py-3 px-2 gap-3 rounded-lg"
       style={{
         backgroundColor: color,
         marginHorizontal: 6,
@@ -25,7 +25,7 @@ const ExpenseItem: FC<TExpenseData> = ({ name, amount, percent, color }) => {
       <Text
         style={{ fontFamily: fonts.raleway_700, color: "white", fontSize: 18 }}
       >
-        {amount?.toLocaleString("en-NG", {
+        {value?.toLocaleString("en-NG", {
           style: "currency",
           currency: "NGN",
         })}
@@ -37,7 +37,7 @@ const ExpenseItem: FC<TExpenseData> = ({ name, amount, percent, color }) => {
           fontFamily: fonts.raleway_500,
         }}
       >
-        {percent}%
+        {text}%
       </Text>
     </View>
   );
